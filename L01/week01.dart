@@ -1,4 +1,5 @@
-// ============================================================
+
+ // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
 // ชื่อ-สกุล: Attakorn  Chamroen  รหัสนักศึกษา: 2413110905
 // ============================================================
@@ -44,7 +45,6 @@ void main() {
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
   final double bmiValue = weight / (height * height);
   return bmiValue.toStringAsFixed(2);
 }
@@ -60,19 +60,16 @@ String bmi(double weight, double height) {
 //      เช่น list.reduce((a, b) => a > b ? a : b)
 // ------------------------------------------------------------
 String average(List<int> numbers) {
-  // TODO
   final double sum = numbers.fold(0, (a, b) => a + b);
   final double avg = sum / numbers.length;
   return avg.toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
-  // TODO
   return numbers.reduce((a, b) => a > b ? a : b);
 }
 
 int lowest(List<int> numbers) {
-  // TODO
   return numbers.reduce((a, b) => a < b ? a : b);
 }
 
@@ -94,11 +91,11 @@ const List<Map<String, dynamic>> students = [
 ];
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
-  // TODO
   final topStudents = list
       .where((s) => (s['score'] as int) >= 80)
       .map((s) => s['name'] as String)
       .toList();
+
   return topStudents;
 }
 
@@ -115,8 +112,7 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 //   ถ้าเขียน nickname!.length แล้ว nickname เป็น null จริงๆ จะเกิดอะไรขึ้น
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
-  // TODO
-  return 0;
+  return nickname?.length ?? 0;
 }
 
 // ------------------------------------------------------------
@@ -137,6 +133,14 @@ const List<Map<String, dynamic>> products = [
 ];
 
 List<String> topThreeExpensive(List<Map<String, dynamic>> list) {
-  // TODO
-  return [];
+  final sortedProducts = [...list];
+
+  sortedProducts.sort(
+    (a, b) => (b['price'] as int).compareTo(a['price'] as int),
+  );
+
+  return sortedProducts
+      .take(3)
+      .map((p) => p['name'] as String)
+      .toList();
 }
